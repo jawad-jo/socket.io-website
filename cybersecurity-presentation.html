@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأمن السيبراني - عرض تقديمي احترافي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+        }
+
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .slide {
+            background: white;
+            width: 90%;
+            max-width: 1200px;
+            height: 85vh;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 60px;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        h1 {
+            font-size: 4rem;
+            color: #667eea;
+            margin-bottom: 30px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            font-size: 3rem;
+            color: #764ba2;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        h3 {
+            font-size: 2rem;
+            color: #667eea;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.5rem;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        ul {
+            list-style: none;
+            padding-right: 0;
+        }
+
+        li {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding-right: 40px;
+            position: relative;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        li:before {
+            content: "🔐";
+            position: absolute;
+            right: 0;
+            font-size: 1.5rem;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        button {
+            background: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .slide-number {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .icon-large {
+            font-size: 5rem;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            color: white;
+        }
+
+        .card h4 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        .highlight {
+            background: #ffd700;
+            padding: 5px 10px;
+            border-radius: 5px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .center-content {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <!-- Slide 1: العنوان الرئيسي -->
+        <div class="slide active">
+            <div class="slide-number">1 / 10</div>
+            <div class="icon-large">🛡️</div>
+            <h1>الأمن السيبراني</h1>
+            <h2>حماية عالمنا الرقمي</h2>
+            <p class="center-content" style="font-size: 1.8rem; margin-top: 40px;">
+                مقدمة شاملة حول أهمية الأمن السيبراني في العصر الرقمي
+            </p>
+        </div>
+
+        <!-- Slide 2: ما هو الأمن السيبراني -->
+        <div class="slide">
+            <div class="slide-number">2 / 10</div>
+            <h3>ما هو الأمن السيبراني؟</h3>
+            <div class="icon-large">💻</div>
+            <p>
+                الأمن السيبراني هو <span class="highlight">ممارسة حماية الأنظمة والشبكات والبرامج</span>
+                من الهجمات الرقمية التي تهدف إلى الوصول غير المصرح به للمعلومات أو تغييرها أو تدميرها أو ابتزاز المستخدمين.
+            </p>
+            <p style="margin-top: 30px;">
+                يشمل الأمن السيبراني جميع التقنيات والعمليات والممارسات المصممة لحماية البيانات والأجهزة والبنية التحتية الرقمية.
+            </p>
+        </div>
+
+        <!-- Slide 3: أهمية الأمن السيبراني -->
+        <div class="slide">
+            <div class="slide-number">3 / 10</div>
+            <h3>لماذا الأمن السيبراني مهم؟</h3>
+            <ul>
+                <li>حماية البيانات الشخصية والمعلومات الحساسة من السرقة</li>
+                <li>ضمان استمرارية الأعمال وحماية البنية التحتية الحيوية</li>
+                <li>الحفاظ على الخصوصية والثقة في العالم الرقمي</li>
+                <li>منع الخسائر المالية الضخمة الناتجة عن الهجمات السيبرانية</li>
+                <li>حماية الأمن القومي والبنى التحتية الحساسة</li>
+            </ul>
+        </div>
+
+        <!-- Slide 4: أنواع التهديدات السيبرانية -->
+        <div class="slide">
+            <div class="slide-number">4 / 10</div>
+            <h3>أنواع التهديدات السيبرانية</h3>
+            <div class="grid-2">
+                <div class="card">
+                    <h4>🦠 البرمجيات الخبيثة</h4>
+                    <p>فيروسات، برامج الفدية، أحصنة طروادة، وبرامج التجسس التي تضر بالأنظمة</p>
+                </div>
+                <div class="card">
+                    <h4>🎣 التصيد الاحتيالي</h4>
+                    <p>رسائل مزيفة تستهدف خداع المستخدمين للكشف عن معلومات حساسة</p>
+                </div>
+                <div class="card">
+                    <h4>⚡ هجمات حجب الخدمة</h4>
+                    <p>إغراق الأنظمة بحركة مرور زائدة لإيقاف الخدمات</p>
+                </div>
+                <div class="card">
+                    <h4>👤 الهندسة الاجتماعية</h4>
+                    <p>استغلال السلوك البشري للحصول على وصول غير مصرح به</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: مبادئ الأمن السيبراني الأساسية -->
+        <div class="slide">
+            <div class="slide-number">5 / 10</div>
+            <h3>مبادئ الأمن السيبراني - CIA Triad</h3>
+            <div class="icon-large">🔺</div>
+            <ul>
+                <li><strong>السرية (Confidentiality):</strong> ضمان أن المعلومات متاحة فقط للأشخاص المصرح لهم</li>
+                <li><strong>السلامة (Integrity):</strong> الحفاظ على دقة واكتمال البيانات ومنع التعديل غير المصرح به</li>
+                <li><strong>التوافر (Availability):</strong> ضمان إمكانية الوصول للمعلومات والأنظمة عند الحاجة</li>
+            </ul>
+        </div>
+
+        <!-- Slide 6: استراتيجيات الحماية -->
+        <div class="slide">
+            <div class="slide-number">6 / 10</div>
+            <h3>استراتيجيات الحماية الأساسية</h3>
+            <ul>
+                <li>استخدام كلمات مرور قوية ومعقدة وتغييرها بانتظام</li>
+                <li>تفعيل المصادقة الثنائية (2FA) على جميع الحسابات المهمة</li>
+                <li>تحديث البرامج وأنظمة التشغيل بشكل منتظم</li>
+                <li>استخدام برامج مكافحة الفيروسات وجدران الحماية</li>
+                <li>عمل نسخ احتياطية منتظمة للبيانات المهمة</li>
+                <li>التدريب والتوعية المستمرة للموظفين</li>
+            </ul>
+        </div>
+
+        <!-- Slide 7: الأمن السيبراني في المؤسسات -->
+        <div class="slide">
+            <div class="slide-number">7 / 10</div>
+            <h3>الأمن السيبراني في المؤسسات</h3>
+            <div class="icon-large">🏢</div>
+            <ul>
+                <li>تطوير سياسات أمنية شاملة وتطبيقها بصرامة</li>
+                <li>إنشاء فريق أمن سيبراني متخصص ومدرب</li>
+                <li>إجراء تقييمات أمنية دورية واختبارات الاختراق</li>
+                <li>تنفيذ نظام إدارة أمن المعلومات (ISMS)</li>
+                <li>وضع خطة للاستجابة للحوادث الأمنية</li>
+            </ul>
+        </div>
+
+        <!-- Slide 8: مستقبل الأمن السيبراني -->
+        <div class="slide">
+            <div class="slide-number">8 / 10</div>
+            <h3>مستقبل الأمن السيبراني</h3>
+            <div class="grid-2">
+                <div class="card">
+                    <h4>🤖 الذكاء الاصطناعي</h4>
+                    <p>استخدام الذكاء الاصطناعي للكشف عن التهديدات والاستجابة السريعة</p>
+                </div>
+                <div class="card">
+                    <h4>🔐 الحوسبة الكمومية</h4>
+                    <p>تطوير تشفير مقاوم للحواسيب الكمومية</p>
+                </div>
+                <div class="card">
+                    <h4>☁️ أمن السحابة</h4>
+                    <p>حماية البيانات في البيئات السحابية المعقدة</p>
+                </div>
+                <div class="card">
+                    <h4>📱 أمن إنترنت الأشياء</h4>
+                    <p>حماية ملايين الأجهزة المتصلة بالإنترنت</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: إحصائيات مهمة -->
+        <div class="slide">
+            <div class="slide-number">9 / 10</div>
+            <h3>إحصائيات مقلقة</h3>
+            <div class="icon-large">📊</div>
+            <ul>
+                <li>يحدث هجوم سيبراني كل <span class="highlight">39 ثانية</span></li>
+                <li>متوسط تكلفة اختراق البيانات يتجاوز <span class="highlight">4.35 مليون دولار</span></li>
+                <li><span class="highlight">95%</span> من الانتهاكات الأمنية ناتجة عن خطأ بشري</li>
+                <li>برامج الفدية تكلف العالم أكثر من <span class="highlight">20 مليار دولار</span> سنوياً</li>
+                <li>من المتوقع أن يكون هناك <span class="highlight">3.5 مليون</span> وظيفة شاغرة في الأمن السيبراني بحلول 2025</li>
+            </ul>
+        </div>
+
+        <!-- Slide 10: الخاتمة -->
+        <div class="slide">
+            <div class="slide-number">10 / 10</div>
+            <div class="icon-large">✅</div>
+            <h2>الخلاصة</h2>
+            <p class="center-content" style="font-size: 1.8rem;">
+                الأمن السيبراني ليس خياراً، بل <span class="highlight">ضرورة حتمية</span>
+            </p>
+            <ul style="margin-top: 40px;">
+                <li>الوعي والتدريب المستمر هما خط الدفاع الأول</li>
+                <li>الاستثمار في الأمن السيبراني استثمار في مستقبل آمن</li>
+                <li>التعاون بين الجميع ضروري لمواجهة التهديدات</li>
+            </ul>
+            <p class="center-content" style="font-size: 2rem; margin-top: 50px; color: #667eea; font-weight: bold;">
+                شكراً لحسن استماعكم 🛡️
+            </p>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button id="prevBtn" onclick="changeSlide(-1)">← السابق</button>
+        <button id="nextBtn" onclick="changeSlide(1)">التالي →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === slides.length - 1;
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                changeSlide(e.key === 'ArrowRight' ? 1 : -1);
+            }
+        });
+
+        // Initial button state
+        prevBtn.disabled = true;
+    </script>
+</body>
+</html>
